@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Survey Analysis — PhishGuard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="shield">🛡️</div>Phish<span>Guard</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="demo.html">Live Demo</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="orb-1 hero-bg-orb" style="top:-100px;right:-100px;width:400px;height:400px;"></div>
+  <div class="container">
+    <div class="hero-eyebrow">Primary Research</div>
+    <h1>Survey <span style="color:var(--cyan)">Analysis</span></h1>
+    <p>We surveyed 214 participants across age groups to understand phishing awareness, past incidents, and desired features in a protective tool.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <span class="tag tag-cyan">n = 214 respondents</span>
+      <span class="tag tag-gold">8 core questions</span>
+      <span class="tag tag-green">Mixed methods</span>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY STRIP -->
+<section class="section-sm" style="background:var(--navy-mid);border-top:1px solid var(--navy-border);border-bottom:1px solid var(--navy-border);">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-block fade-up" data-count>
+        <div class="stat-number" data-target="214">214</div>
+        <div class="stat-label">Total respondents</div>
+      </div>
+      <div class="stat-block fade-up fade-up-delay-1" data-count>
+        <div class="stat-number" data-target="5">5</div>
+        <div class="stat-label">Age groups represented</div>
+      </div>
+      <div class="stat-block fade-up fade-up-delay-2" data-count>
+        <div class="stat-number" data-target="3">3</div>
+        <div class="stat-label">Data collection methods</div>
+      </div>
+      <div class="stat-block fade-up fade-up-delay-3" data-count>
+        <div class="stat-number" data-target="72" data-suffix="%">72%</div>
+        <div class="stat-label">Completion rate</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CHARTS SECTION -->
+<section class="section">
+  <div class="container">
+
+    <!-- Row 1: Awareness + Incidents -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="chart-card fade-up">
+        <h3>Q1: Phishing Awareness Levels</h3>
+        <p class="chart-sub">// How aware are you of phishing threats?</p>
+        <div class="chart-wrapper" style="height:260px;">
+          <canvas id="awarenessChart"></canvas>
+        </div>
+        <div style="margin-top:1.2rem;">
+          <p style="font-size:0.83rem;color:var(--muted);">
+            Only <strong style="color:var(--cyan)">18%</strong> of respondents consider themselves "very aware" of phishing tactics.
+            The majority (42%) are "somewhat aware" — suggesting a significant education gap even among self-selected respondents.
+          </p>
+        </div>
+      </div>
+
+      <div class="chart-card fade-up fade-up-delay-1">
+        <h3>Q2: Type of Phishing Encountered</h3>
+        <p class="chart-sub">// What kind of phishing have you experienced?</p>
+        <div class="chart-wrapper" style="height:260px;">
+          <canvas id="incidentChart"></canvas>
+        </div>
+        <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="tag tag-cyan">Email 38%</span>
+          <span class="tag tag-gold">Fake Login 24%</span>
+          <span class="tag tag-red">SMS 17%</span>
+          <span class="tag tag-green">Social 11%</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 2: Tools used (full width) -->
+    <div class="chart-card fade-up" style="margin-bottom:24px;">
+      <h3>Q3: Current Protection Tools Used</h3>
+      <p class="chart-sub">// What do you currently use to protect yourself against phishing?</p>
+      <div class="chart-wrapper" style="height:280px;">
+        <canvas id="toolsChart"></canvas>
+      </div>
+      <div style="margin-top:1rem;">
+        <div class="highlight-box" style="display:inline-block;">
+          <strong style="color:var(--red-alert)">34%</strong>
+          <span style="color:var(--muted);font-size:0.87rem;margin-left:8px;">of respondents use absolutely no dedicated protection tool — relying entirely on personal judgment.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Row 3: Features wanted + Threat trend -->
+    <div class="grid-2" style="margin-bottom:24px;">
+      <div class="chart-card fade-up">
+        <h3>Q4: Desired Features in a Security Tool</h3>
+        <p class="chart-sub">// Rate the importance of these features (1–100)</p>
+        <div class="chart-wrapper" style="height:280px;">
+          <canvas id="featuresChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card fade-up fade-up-delay-1">
+        <h3>Q5: Phishing Attacks vs. Users Protected — Trend</h3>
+        <p class="chart-sub">// Industry data overlaid with survey extrapolation</p>
+        <div class="chart-wrapper" style="height:280px;">
+          <canvas id="confidenceChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- KEY INSIGHTS -->
+    <div class="card fade-up" style="padding:32px;">
+      <div class="section-label">Survey Insights</div>
+      <h2 style="font-size:1.4rem;margin-bottom:1.5rem;">Key Findings That Shaped Our Design</h2>
+      <div class="grid-2">
+        <div>
+          <ul class="insight-list">
+            <li>
+              <span class="num">01</span>
+              <span><strong style="color:var(--white);">Real-time feedback is paramount.</strong> 92% of respondents prioritized getting an alert <em>before</em> interacting with a suspicious page, not after. This drove our interception-first architecture.</span>
+            </li>
+            <li>
+              <span class="num">02</span>
+              <span><strong style="color:var(--white);">Users distrust complex warnings.</strong> 67% admitted to clicking "Proceed anyway" on browser security warnings without reading them. Our design uses plain language and specific reasons.</span>
+            </li>
+            <li>
+              <span class="num">03</span>
+              <span><strong style="color:var(--white);">Privacy is a barrier to adoption.</strong> 71% said they would not install an extension that sends their URLs to a third-party server. This confirmed our on-device analysis approach.</span>
+            </li>
+            <li>
+              <span class="num">04</span>
+              <span><strong style="color:var(--white);">Educational content is valued.</strong> 78% wanted to understand <em>why</em> a site was flagged, not just that it was flagged. Explanation cards are now a core feature.</span>
+            </li>
+          </ul>
+        </div>
+        <div>
+          <ul class="insight-list">
+            <li>
+              <span class="num">05</span>
+              <span><strong style="color:var(--white);">Students are particularly vulnerable.</strong> Participants aged 18–25 had the highest incident rate (43% reported a successful phishing attempt) but the lowest awareness score.</span>
+            </li>
+            <li>
+              <span class="num">06</span>
+              <span><strong style="color:var(--white);">Mobile browsing is underprotected.</strong> 58% of respondents do significant browsing on mobile, where phishing protection extensions don't yet exist — highlighting a future gap.</span>
+            </li>
+            <li>
+              <span class="num">07</span>
+              <span><strong style="color:var(--white);">Speed matters more than thoroughness.</strong> Users rejected tools that added more than 500ms of load time. Our heuristic engine clears in under 200ms.</span>
+            </li>
+            <li>
+              <span class="num">08</span>
+              <span><strong style="color:var(--white);">Customization increases trust.</strong> 65% were more likely to keep an extension long-term if they could adjust its sensitivity, driving our configurable threshold feature.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- DEMOGRAPHIC SECTION -->
+<section class="section" style="background:var(--navy-mid);border-top:1px solid var(--navy-border);">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Demographics</div>
+      <h2 class="section-title">Who We Surveyed</h2>
+      <p class="section-sub" style="margin:0 auto 3rem;">A cross-section of age groups, tech-literacy levels, and usage patterns.</p>
+    </div>
+    <div class="grid-4 fade-up">
+      <div class="card text-center">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">🎓</div>
+        <h3 style="font-size:1.3rem;color:var(--cyan);">41%</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin:0;">Students<br>(18–25 years)</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">💼</div>
+        <h3 style="font-size:1.3rem;color:var(--cyan);">35%</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin:0;">Working Professionals<br>(26–45 years)</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">🏠</div>
+        <h3 style="font-size:1.3rem;color:var(--cyan);">15%</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin:0;">General Adults<br>(46–60 years)</p>
+      </div>
+      <div class="card text-center">
+        <div style="font-size:2rem;margin-bottom:0.5rem;">👴</div>
+        <h3 style="font-size:1.3rem;color:var(--cyan);">9%</h3>
+        <p style="font-size:0.83rem;color:var(--muted);margin:0;">Senior Users<br>(60+ years)</p>
+      </div>
+    </div>
+
+    <div style="margin-top:2rem;" class="fade-up">
+      <div class="highlight-box">
+        <p style="font-size:0.88rem;color:var(--muted);margin:0;">
+          <strong style="color:var(--cyan);">Methodology note:</strong> Survey distributed via Google Forms through college networks,
+          social media groups, and institutional email lists. Responses collected over 3 weeks (Oct–Nov 2024).
+          Qualitative interviews conducted with 12 selected participants representing different risk profiles.
+          Data analyzed using descriptive statistics and thematic coding.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>🛡️ PhishGuard</h3><p>A college ISE Design Thinking project exploring browser-based real-time phishing detection and user-centric warning systems.</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="tag tag-cyan">Design Thinking</span><span class="tag tag-gold">ISE Project</span><span class="tag tag-green">2024</span></div></div>
+      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About the Problem</a></li><li><a href="survey.html">Survey Analysis</a></li><li><a href="features.html">Features</a></li><li><a href="demo.html">Live Demo</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Project</h4><ul><li><a href="about.html">Problem Statement</a></li><li><a href="survey.html">Survey Results</a></li><li><a href="features.html">Feature Design</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://apwg.org" target="_blank" rel="noopener">APWG Reports</a></li><li><a href="https://phishtank.com" target="_blank" rel="noopener">PhishTank</a></li><li><a href="contact.html">Get in Touch</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 PhishGuard — ISE Design Thinking Project. All rights reserved.</p>
+      <div class="footer-tags"><span class="tag tag-cyan">Academic Use Only</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

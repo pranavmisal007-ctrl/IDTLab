@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About the Problem — PhishGuard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="shield">🛡️</div>Phish<span>Guard</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="demo.html">Live Demo</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="page-hero">
+  <div class="orb-1 hero-bg-orb" style="top:-100px;right:-100px;width:400px;height:400px;"></div>
+  <div class="container">
+    <div class="hero-eyebrow">Problem Statement</div>
+    <h1>The Phishing <span style="color:var(--cyan)">Crisis</span></h1>
+    <p>Understanding the scale, sophistication, and human cost of phishing attacks — and why existing tools fail everyday users.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <span class="tag tag-red">Critical Threat</span>
+      <span class="tag tag-gold">Growing Attack Surface</span>
+      <span class="tag tag-cyan">User Education Gap</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM OVERVIEW -->
+<section class="section">
+  <div class="container">
+    <div class="problem-grid">
+      <div class="fade-up">
+        <div class="section-label">Root Cause Analysis</div>
+        <h2 class="section-title">Why People Fall for Phishing</h2>
+        <div class="divider"></div>
+        <p>Phishing exploits the weakest link in cybersecurity: human psychology. Modern phishing attacks are
+        indistinguishable from legitimate websites to the untrained eye, using sophisticated techniques
+        to bypass both technical defenses and human judgment.</p>
+        <p>Our research identified three core failure modes: <strong style="color:var(--white)">lack of visual awareness</strong>,
+        <strong style="color:var(--white)">cognitive load during urgent tasks</strong>, and
+        <strong style="color:var(--white)">over-trust in browser indicators</strong> like the padlock icon.</p>
+        <p>Existing tools either generate too many false positives (causing alert fatigue) or lack the
+        contextual guidance that helps users make safe decisions.</p>
+        <a href="survey.html" class="btn btn-outline" style="margin-top:1rem;">See Survey Data →</a>
+      </div>
+
+      <div class="fade-up fade-up-delay-1">
+        <div class="problem-visual">
+          <p style="font-family:var(--font-mono);font-size:0.75rem;color:var(--cyan);letter-spacing:2px;margin-bottom:1rem;">ATTACK VECTORS</p>
+          <div class="threat-item">
+            <span class="threat-icon">📧</span>
+            <div>
+              <h4>Email Phishing (Spoofing)</h4>
+              <p>Fraudulent emails mimicking trusted institutions to steal credentials or distribute malware.</p>
+            </div>
+          </div>
+          <div class="threat-item">
+            <span class="threat-icon">🌐</span>
+            <div>
+              <h4>Fake Login Pages</h4>
+              <p>Pixel-perfect clones of banking, social media, and e-commerce portals on deceptive domains.</p>
+            </div>
+          </div>
+          <div class="threat-item">
+            <span class="threat-icon">📱</span>
+            <div>
+              <h4>Smishing / Vishing</h4>
+              <p>SMS links and phone call social engineering targeting mobile users with urgent narratives.</p>
+            </div>
+          </div>
+          <div class="threat-item">
+            <span class="threat-icon">💼</span>
+            <div>
+              <h4>Spear Phishing</h4>
+              <p>Highly targeted attacks using personal information to craft convincing, contextual messages.</p>
+            </div>
+          </div>
+          <div class="threat-item">
+            <span class="threat-icon">🤖</span>
+            <div>
+              <h4>AI-Generated Attacks</h4>
+              <p>LLM-crafted phishing content with perfect grammar, tone, and personalization at massive scale.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="section-sm" style="background:var(--navy-mid);border-top:1px solid var(--navy-border);border-bottom:1px solid var(--navy-border);">
+  <div class="container">
+    <div class="stats-row">
+      <div class="stat-block fade-up" data-count>
+        <div class="stat-number" data-target="1" data-suffix=" in 4">1 in 4</div>
+        <div class="stat-label">Adults have been targeted by a phishing attack in the past year</div>
+      </div>
+      <div class="stat-block fade-up fade-up-delay-1" data-count>
+        <div class="stat-number" data-target="90" data-suffix="%">90%</div>
+        <div class="stat-label">Of data breaches start with a phishing email or link</div>
+      </div>
+      <div class="stat-block fade-up fade-up-delay-2" data-count>
+        <div class="stat-number" data-target="65" data-suffix="%">65%</div>
+        <div class="stat-label">Of organizations experienced a successful phishing attack in 2023</div>
+      </div>
+      <div class="stat-block fade-up fade-up-delay-3" data-count>
+        <div class="stat-number" data-target="82" data-suffix="s">82s</div>
+        <div class="stat-label">Average time between phishing email deployment and first click</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EVOLUTION TIMELINE -->
+<section class="section" id="research">
+  <div class="container">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start;">
+      <div class="fade-up">
+        <div class="section-label">Historical Context</div>
+        <h2 class="section-title">The Evolution of Phishing</h2>
+        <div class="divider"></div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h4>1995 — Origins</h4>
+            <p>AOL account-stealing via fake chat messages. The term "phishing" coined on Usenet.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2003–2007 — Banking Era</h4>
+            <p>Organized crime targets financial institutions. PayPal, eBay phishing becomes widespread.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2011–2016 — Enterprise Targets</h4>
+            <p>Spear phishing hits corporations. CEO fraud and BEC (Business Email Compromise) emerge.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2019–2022 — COVID Exploitation</h4>
+            <p>Pandemic-themed lures, vaccine credential phishing, and remote-work VPN attacks spike 600%.</p>
+          </div>
+          <div class="timeline-item">
+            <h4>2023–Present — AI-Powered Attacks</h4>
+            <p>LLMs generate flawless phishing content at scale. Deepfake voice calls impersonate executives.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="fade-up fade-up-delay-1">
+        <div class="section-label">Design Problem</div>
+        <h2 class="section-title">The Gap in Existing Tools</h2>
+        <div class="divider"></div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:0.7rem;">
+            <span style="font-size:1.4rem;">⚠️</span>
+            <h3 style="font-size:1rem;margin:0;">Alert Fatigue</h3>
+          </div>
+          <p style="font-size:0.87rem;margin:0;color:var(--muted);">
+            Current tools trigger too many warnings, causing users to habitually click "Proceed anyway"
+            without reading the content.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:0.7rem;">
+            <span style="font-size:1.4rem;">🔇</span>
+            <h3 style="font-size:1rem;margin:0;">No Guidance</h3>
+          </div>
+          <p style="font-size:0.87rem;margin:0;color:var(--muted);">
+            Existing warnings say "This site may be harmful" but don't explain <em>why</em> or what
+            the user should do next.
+          </p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:0.7rem;">
+            <span style="font-size:1.4rem;">🔍</span>
+            <h3 style="font-size:1rem;margin:0;">Poor Detection Coverage</h3>
+          </div>
+          <p style="font-size:0.87rem;margin:0;color:var(--muted);">
+            Blacklist-based tools miss zero-day phishing sites that haven't been reported yet —
+            the most dangerous window for users.
+          </p>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:12px;margin-bottom:0.7rem;">
+            <span style="font-size:1.4rem;">🔐</span>
+            <h3 style="font-size:1rem;margin:0;">Privacy Concerns</h3>
+          </div>
+          <p style="font-size:0.87rem;margin:0;color:var(--muted);">
+            Many extensions send every URL to remote servers for analysis, creating their own
+            privacy and data security risks.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DESIGN THINKING APPROACH -->
+<section class="section" style="background:var(--navy-mid);border-top:1px solid var(--navy-border);">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-label">Our Methodology</div>
+      <h2 class="section-title">Design Thinking Process</h2>
+      <p class="section-sub" style="margin:0 auto 3rem;">We followed the 5-stage Stanford design thinking model to arrive at PhishGuard.</p>
+    </div>
+    <div class="grid-3 fade-up">
+      <div class="card">
+        <div class="card-icon" style="background:rgba(244,200,66,0.1);border-color:rgba(244,200,66,0.2);">🎯</div>
+        <h3>Empathize</h3>
+        <p>Conducted 200+ user surveys and 12 in-depth interviews to understand how people perceive and respond to online threats.</p>
+        <a href="survey.html" style="font-size:0.82rem;font-family:var(--font-mono);">View survey →</a>
+      </div>
+      <div class="card fade-up-delay-1">
+        <div class="card-icon" style="background:rgba(255,71,87,0.1);border-color:rgba(255,71,87,0.2);">🔎</div>
+        <h3>Define</h3>
+        <p>Synthesized findings into a core problem statement: users need contextual, actionable warnings — not binary alerts.</p>
+      </div>
+      <div class="card fade-up-delay-2">
+        <div class="card-icon" style="background:rgba(0,212,255,0.1);border-color:rgba(0,212,255,0.2);">💡</div>
+        <h3>Ideate</h3>
+        <p>Generated 40+ design concepts through brainstorming sessions, then narrowed to a browser extension prototype.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon" style="background:rgba(46,213,115,0.1);border-color:rgba(46,213,115,0.2);">🛠️</div>
+        <h3>Prototype</h3>
+        <p>Built a working Chrome extension with a heuristic analysis engine, popup UI, and user dashboard.</p>
+        <a href="demo.html" style="font-size:0.82rem;font-family:var(--font-mono);">Try demo →</a>
+      </div>
+      <div class="card fade-up-delay-1">
+        <div class="card-icon" style="background:rgba(162,155,254,0.1);border-color:rgba(162,155,254,0.2);">🧪</div>
+        <h3>Test</h3>
+        <p>Conducted usability tests with 30 participants, measuring detection comprehension and false-positive tolerance.</p>
+      </div>
+      <div class="card fade-up-delay-2">
+        <div class="card-icon" style="background:rgba(253,121,168,0.1);border-color:rgba(253,121,168,0.2);">🔄</div>
+        <h3>Iterate</h3>
+        <p>Three design iterations based on feedback, improving warning language, popup layout, and sensitivity controls.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <h3>🛡️ PhishGuard</h3>
+        <p>A college ISE Design Thinking project exploring browser-based real-time phishing detection and user-centric warning systems.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="tag tag-cyan">Design Thinking</span><span class="tag tag-gold">ISE Project</span><span class="tag tag-green">2024</span></div>
+      </div>
+      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About the Problem</a></li><li><a href="survey.html">Survey Analysis</a></li><li><a href="features.html">Features</a></li><li><a href="demo.html">Live Demo</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Project</h4><ul><li><a href="about.html">Problem Statement</a></li><li><a href="survey.html">Survey Results</a></li><li><a href="features.html">Feature Design</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://apwg.org" target="_blank" rel="noopener">APWG Reports</a></li><li><a href="https://phishtank.com" target="_blank" rel="noopener">PhishTank</a></li><li><a href="contact.html">Get in Touch</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 PhishGuard — ISE Design Thinking Project. All rights reserved.</p>
+      <div class="footer-tags"><span class="tag tag-cyan">Academic Use Only</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

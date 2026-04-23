@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Features — PhishGuard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="shield">🛡️</div>Phish<span>Guard</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="demo.html">Live Demo</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="orb-1 hero-bg-orb" style="top:-100px;right:-100px;width:400px;height:400px;"></div>
+  <div class="container">
+    <div class="hero-eyebrow">Product Design</div>
+    <h1>Extension <span style="color:var(--cyan)">Features</span></h1>
+    <p>Every design decision in PhishGuard was driven by survey data and usability testing — protection that works with users, not against them.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <span class="tag tag-cyan">Chrome Extension</span>
+      <span class="tag tag-gold">Manifest V3</span>
+      <span class="tag tag-green">Privacy-First</span>
+    </div>
+  </div>
+</section>
+
+<!-- HERO FEATURE CARD -->
+<section class="section">
+  <div class="container">
+    <div class="feature-hero-card fade-up">
+      <div>
+        <div class="feature-tag-row">
+          <span class="tag tag-cyan">Core Feature</span>
+          <span class="tag tag-gold">Priority #1 from Survey</span>
+        </div>
+        <h2 style="margin-bottom:1rem;">Real-Time Phishing<br>Alert Popup</h2>
+        <p style="color:var(--muted);margin-bottom:1.5rem;">
+          When PhishGuard detects a suspicious URL, it intercepts navigation and displays
+          a non-modal popup with a clear risk assessment, the specific reasons the site
+          was flagged, and three actionable options — all in plain English.
+        </p>
+        <div class="feature-list-item"><div class="check">✓</div><span>Appears before the page fully loads</span></div>
+        <div class="feature-list-item"><div class="check">✓</div><span>Shows exact reasons the URL is flagged</span></div>
+        <div class="feature-list-item"><div class="check">✓</div><span>Options: Go Back / Proceed with Caution / Report</span></div>
+        <div class="feature-list-item"><div class="check">✓</div><span>Risk score with color-coded severity</span></div>
+        <div class="feature-list-item"><div class="check">✓</div><span>One-click access to safe alternative</span></div>
+        <a href="demo.html" class="btn btn-primary" style="margin-top:1.5rem;">Try it in the Demo →</a>
+      </div>
+      <div>
+        <p style="font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);margin-bottom:1rem;letter-spacing:2px;">POPUP PREVIEW — DANGER STATE</p>
+        <div class="popup-mock">
+          <div class="popup-header-danger">
+            <span class="popup-icon">⚠️</span>
+            <div>
+              <div class="popup-title danger">Phishing Detected</div>
+              <div style="font-size:0.72rem;color:#6b7280;">Risk Score: 88/100</div>
+            </div>
+          </div>
+          <div class="popup-body">
+            <div class="popup-url">paypa1-secure.tk/login/confirm</div>
+            <div class="popup-desc">This site shows <strong>4 phishing indicators</strong>: homoglyph substitution, high-risk TLD (.tk), brand impersonation, and missing SSL.</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+              <span style="font-size:0.7rem;background:#fef2f2;color:#b91c1c;padding:2px 8px;border-radius:4px;">Homoglyph</span>
+              <span style="font-size:0.7rem;background:#fef2f2;color:#b91c1c;padding:2px 8px;border-radius:4px;">High-Risk TLD</span>
+              <span style="font-size:0.7rem;background:#fef2f2;color:#b91c1c;padding:2px 8px;border-radius:4px;">Brand Spoof</span>
+            </div>
+            <button class="popup-btn-danger">🛡️ Go Back to Safety</button>
+            <div style="text-align:center;margin-top:8px;font-size:0.72rem;color:#9ca3af;cursor:pointer;">Proceed anyway (not recommended)</div>
+          </div>
+        </div>
+
+        <p style="font-family:var(--font-mono);font-size:0.72rem;color:var(--muted);margin:1.2rem 0 1rem;letter-spacing:2px;">POPUP PREVIEW — SAFE STATE</p>
+        <div class="popup-mock">
+          <div class="popup-header-safe">
+            <span class="popup-icon">✅</span>
+            <div>
+              <div class="popup-title safe">Site Appears Safe</div>
+              <div style="font-size:0.72rem;color:#6b7280;">Risk Score: 8/100</div>
+            </div>
+          </div>
+          <div class="popup-body">
+            <div class="popup-url">paypal.com/login</div>
+            <div class="popup-desc">No suspicious patterns detected. Domain is on the trusted allow-list with a valid SSL certificate.</div>
+            <button class="popup-btn-safe">✓ Continue to Site</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FEATURE GRID -->
+    <div class="text-center fade-up" style="margin-bottom:2.5rem;">
+      <div class="section-label">Full Feature Set</div>
+      <h2 class="section-title">Everything PhishGuard Does</h2>
+    </div>
+
+    <div class="grid-3">
+      <div class="card fade-up">
+        <div class="card-icon">🔗</div>
+        <h3>URL Heuristic Analysis</h3>
+        <p>Inspects 20+ URL signals in under 200ms: TLD risk, subdomain depth, keyword patterns, homoglyphs, IP-based URLs, and URL length anomalies.</p>
+        <div style="margin-top:1rem;">
+          <span class="tag tag-cyan" style="margin-right:4px;">20+ checks</span>
+          <span class="tag tag-green">&lt;200ms</span>
+        </div>
+      </div>
+      <div class="card fade-up fade-up-delay-1">
+        <div class="card-icon">🏷️</div>
+        <h3>Brand Impersonation Detection</h3>
+        <p>Detects when a URL attempts to spoof known brands (PayPal, Amazon, Google, banks) by placing them in suspicious subdomain positions.</p>
+        <div style="margin-top:1rem;"><span class="tag tag-gold">500+ brands</span></div>
+      </div>
+      <div class="card fade-up fade-up-delay-2">
+        <div class="card-icon">🔐</div>
+        <h3>SSL Certificate Check</h3>
+        <p>Validates the SSL chain of trust, certificate issuer, expiry, and warns when sites use free certs on suspicious domains.</p>
+        <div style="margin-top:1rem;"><span class="tag tag-cyan">Trust chain</span></div>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">📊</div>
+        <h3>Risk Scoring Engine</h3>
+        <p>Assigns a weighted composite risk score from 0–100. Each contributing signal is shown individually so users understand the reasoning.</p>
+        <div style="margin-top:1rem;"><span class="tag tag-gold">Explainable AI</span></div>
+      </div>
+      <div class="card fade-up fade-up-delay-1">
+        <div class="card-icon">📋</div>
+        <h3>Incident History Log</h3>
+        <p>Maintains a local, exportable log of all blocked and flagged sites with timestamps, risk scores, and the specific signals that triggered the alert.</p>
+        <div style="margin-top:1rem;"><span class="tag tag-cyan">Local storage</span></div>
+      </div>
+      <div class="card fade-up fade-up-delay-2">
+        <div class="card-icon">⚙️</div>
+        <h3>Custom Sensitivity Controls</h3>
+        <p>Users can set their own risk threshold (e.g., only alert at score ≥ 50), whitelist trusted domains, and choose between alert styles.</p>
+        <div style="margin-top:1rem;"><span class="tag tag-green">User-controlled</span></div>
+      </div>
+      <div class="card fade-up">
+        <div class="card-icon">🌐</div>
+        <h3>Form Field Monitoring</h3>
+        <p>Warns when a form on a suspicious page requests passwords, credit card numbers, or PII — a second layer of protection against credential theft.</p>
+        <div style="margin-top:1rem;"><span class="tag tag-red">Credential guard</span></div>
+      </div>
+      <div class="card fade-up fade-up-delay-1">
+        <div class="card-icon">🗺️</div>
+        <h3>Safe Redirect Suggestions</h3>
+        <p>When blocking a suspected PayPal clone, PhishGuard offers a direct link to the real paypal.com — reducing friction and teaching correct navigation.</p>
+        <div style="margin-top:1rem;"><span class="tag tag-green">Helpful UX</span></div>
+      </div>
+      <div class="card fade-up fade-up-delay-2">
+        <div class="card-icon">🚩</div>
+        <h3>Community Reporting</h3>
+        <p>One-click reporting of suspected phishing sites to PhishTank and Safe Browsing APIs — turning every user into a threat intel contributor.</p>
+        <div style="margin-top:1rem;"><span class="tag tag-gold">Crowdsourced</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section class="section" id="tech" style="background:var(--navy-mid);border-top:1px solid var(--navy-border);">
+  <div class="container">
+    <div class="fade-up">
+      <div class="section-label">Implementation</div>
+      <h2 class="section-title">Technology Stack</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="tech-stack-grid fade-up">
+      <div class="tech-card">
+        <h4>Chrome Extensions API (MV3)</h4>
+        <p>Service workers, declarativeNetRequest, and scripting APIs form the extension backbone. Manifest V3 ensures future-proof compatibility.</p>
+      </div>
+      <div class="tech-card">
+        <h4>JavaScript (Vanilla ES2022)</h4>
+        <p>Zero-dependency core engine. URL parsing, pattern matching, and scoring logic written in pure JS for minimal performance overhead.</p>
+      </div>
+      <div class="tech-card">
+        <h4>Heuristic Rule Engine</h4>
+        <p>20+ weighted rules organized by signal type. Rules are JSON-configurable, allowing rapid updates without redeployment.</p>
+      </div>
+      <div class="tech-card">
+        <h4>Chrome Storage API</h4>
+        <p>All user preferences, whitelist entries, and incident logs stored locally using chrome.storage.local. No remote server needed.</p>
+      </div>
+      <div class="tech-card">
+        <h4>Web Crypto API</h4>
+        <p>Domain hashes computed locally for privacy-preserving blacklist checks without transmitting raw URLs to any external service.</p>
+      </div>
+      <div class="tech-card">
+        <h4>Google Safe Browsing (Optional)</h4>
+        <p>An opt-in enhancement: URLs checked against Google's Safe Browsing API only when the user enables cloud-assisted scanning.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARISON TABLE -->
+<section class="section">
+  <div class="container">
+    <div class="text-center fade-up" style="margin-bottom:2.5rem;">
+      <div class="section-label">Competitive Analysis</div>
+      <h2 class="section-title">How PhishGuard Compares</h2>
+    </div>
+    <div class="card fade-up" style="overflow-x:auto;padding:0;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.88rem;">
+        <thead>
+          <tr style="background:var(--navy-mid);">
+            <th style="text-align:left;padding:14px 20px;color:var(--muted);font-family:var(--font-mono);font-size:0.73rem;letter-spacing:1.5px;font-weight:500;">FEATURE</th>
+            <th style="padding:14px 16px;color:var(--cyan);font-family:var(--font-mono);font-size:0.73rem;letter-spacing:1px;font-weight:600;">PHISHGUARD</th>
+            <th style="padding:14px 16px;color:var(--muted);font-family:var(--font-mono);font-size:0.73rem;letter-spacing:1px;font-weight:500;">BROWSER DEFAULT</th>
+            <th style="padding:14px 16px;color:var(--muted);font-family:var(--font-mono);font-size:0.73rem;letter-spacing:1px;font-weight:500;">NETCRAFT EXT.</th>
+            <th style="padding:14px 16px;color:var(--muted);font-family:var(--font-mono);font-size:0.73rem;letter-spacing:1px;font-weight:500;">AVAST ONLINE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr style="border-top:1px solid var(--navy-border);">
+            <td style="padding:13px 20px;color:var(--text);">Real-time URL analysis</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+          </tr>
+          <tr style="border-top:1px solid var(--navy-border);background:rgba(0,0,0,0.1);">
+            <td style="padding:13px 20px;color:var(--text);">Plain-language explanations</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+          </tr>
+          <tr style="border-top:1px solid var(--navy-border);">
+            <td style="padding:13px 20px;color:var(--text);">On-device analysis (no URL sent)</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+          </tr>
+          <tr style="border-top:1px solid var(--navy-border);background:rgba(0,0,0,0.1);">
+            <td style="padding:13px 20px;color:var(--text);">Zero-day phishing detection</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--gold);">Partial</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--gold);">Partial</td>
+          </tr>
+          <tr style="border-top:1px solid var(--navy-border);">
+            <td style="padding:13px 20px;color:var(--text);">Adjustable sensitivity</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--gold);">Limited</td>
+          </tr>
+          <tr style="border-top:1px solid var(--navy-border);background:rgba(0,0,0,0.1);">
+            <td style="padding:13px 20px;color:var(--text);">Safe redirect suggestions</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+          </tr>
+          <tr style="border-top:1px solid var(--navy-border);">
+            <td style="padding:13px 20px;color:var(--text);">Free & open source</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--green-safe);">✓</td>
+            <td style="padding:13px 16px;text-align:center;color:var(--red-alert);">✗</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>🛡️ PhishGuard</h3><p>A college ISE Design Thinking project exploring browser-based real-time phishing detection and user-centric warning systems.</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="tag tag-cyan">Design Thinking</span><span class="tag tag-gold">ISE Project</span><span class="tag tag-green">2024</span></div></div>
+      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About the Problem</a></li><li><a href="survey.html">Survey Analysis</a></li><li><a href="features.html">Features</a></li><li><a href="demo.html">Live Demo</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Project</h4><ul><li><a href="about.html">Problem Statement</a></li><li><a href="survey.html">Survey Results</a></li><li><a href="features.html">Feature Design</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://apwg.org" target="_blank" rel="noopener">APWG Reports</a></li><li><a href="https://phishtank.com" target="_blank" rel="noopener">PhishTank</a></li><li><a href="contact.html">Get in Touch</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 PhishGuard — ISE Design Thinking Project. All rights reserved.</p>
+      <div class="footer-tags"><span class="tag tag-cyan">Academic Use Only</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

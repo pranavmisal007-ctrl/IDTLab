@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Demo — PhishGuard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><div class="shield">🛡️</div>Phish<span>Guard</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="survey.html">Survey</a></li>
+      <li><a href="features.html">Features</a></li>
+      <li><a href="demo.html">Live Demo</a></li>
+      <li><a href="contact.html" class="nav-cta">Contact</a></li>
+    </ul>
+    <button class="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<section class="page-hero">
+  <div class="orb-1 hero-bg-orb" style="top:-100px;right:-100px;width:400px;height:400px;"></div>
+  <div class="container">
+    <div class="hero-eyebrow">Interactive Prototype</div>
+    <h1>Live <span style="color:var(--cyan)">Demo</span></h1>
+    <p>Enter any URL below to simulate how PhishGuard analyzes it. This runs a real heuristic analysis in your browser — no servers, no tracking.</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+      <span class="tag tag-green">Runs Locally</span>
+      <span class="tag tag-cyan">Real Heuristics</span>
+      <span class="tag tag-gold">No Data Sent</span>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO INTERFACE -->
+<section class="section">
+  <div class="container">
+    <div class="demo-layout">
+
+      <!-- Input Panel -->
+      <div>
+        <div class="demo-panel fade-up">
+          <div class="demo-panel-header">
+            <div class="terminal-bar" style="padding:0;background:none;border:none;gap:6px;margin:0;">
+              <div class="dot t-red"></div>
+              <div class="dot t-yellow"></div>
+              <div class="dot t-green"></div>
+            </div>
+            <h3>URL Scanner</h3>
+          </div>
+          <div class="demo-panel-body">
+            <div class="url-input-wrapper">
+              <input
+                type="text"
+                id="urlInput"
+                class="url-input"
+                placeholder="https://example.com or paste any URL…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <button id="scanBtn" class="btn btn-primary" style="white-space:nowrap;">🔍 Scan</button>
+            </div>
+
+            <!-- Sample URLs -->
+            <div class="sample-urls">
+              <p>// Try these samples:</p>
+              <div>
+                <span class="tag tag-red" style="margin-bottom:6px;display:inline-block;margin-right:4px;">🎯 Phishing Examples</span>
+              </div>
+              <div>
+                <button class="sample-url-btn" data-url="http://paypa1-secure.tk/login/confirm">paypa1-secure.tk</button>
+                <button class="sample-url-btn" data-url="http://amazon-verify-billing.xyz/account">amazon-verify-billing.xyz</button>
+                <button class="sample-url-btn" data-url="http://192.168.1.1/bank/login">IP-based login</button>
+                <button class="sample-url-btn" data-url="http://secure-login-update-account.com/paypal">long-suspicious-url</button>
+                <button class="sample-url-btn" data-url="http://g00gle.account-verify.ml">g00gle spoof</button>
+              </div>
+              <div style="margin-top:10px;">
+                <span class="tag tag-green" style="margin-bottom:6px;display:inline-block;margin-right:4px;">✅ Safe Examples</span>
+              </div>
+              <div>
+                <button class="sample-url-btn" data-url="https://google.com">google.com</button>
+                <button class="sample-url-btn" data-url="https://github.com/phishguard">github.com</button>
+                <button class="sample-url-btn" data-url="https://stackoverflow.com">stackoverflow.com</button>
+                <button class="sample-url-btn" data-url="https://paypal.com/login">paypal.com</button>
+              </div>
+            </div>
+
+            <!-- Result Box -->
+            <div id="resultBox" class="result-box">
+              <div class="result-icon">🛡️</div>
+              <div class="result-title" style="color:var(--muted);">Awaiting URL</div>
+              <div class="result-msg">Enter a URL above and press Scan to begin analysis</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="highlight-box fade-up" style="margin-top:16px;">
+          <p style="font-size:0.8rem;color:var(--muted);margin:0;">
+            <strong style="color:var(--cyan);">Note:</strong> This demo uses heuristic pattern matching only and does not consult
+            live databases or make network requests. It is a simulation of the extension's first-pass analysis.
+            Real-world accuracy would be higher with additional data sources.
+          </p>
+        </div>
+      </div>
+
+      <!-- Results Panel -->
+      <div class="fade-up fade-up-delay-1">
+        <div class="demo-panel">
+          <div class="demo-panel-header">
+            <div class="terminal-bar" style="padding:0;background:none;border:none;gap:6px;margin:0;">
+              <div class="dot t-red"></div>
+              <div class="dot t-yellow"></div>
+              <div class="dot t-green"></div>
+            </div>
+            <h3>Signal Analysis</h3>
+          </div>
+          <div class="demo-panel-body">
+            <p style="font-family:var(--font-mono);font-size:0.73rem;color:var(--muted);margin-bottom:12px;">// Detected signals & flags</p>
+            <ul class="flags-list" id="flagsList">
+              <li style="color:var(--muted);font-size:0.82rem;justify-content:center;">
+                Run a scan to see individual signal results
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- How signals work -->
+        <div class="demo-panel" style="margin-top:20px;">
+          <div class="demo-panel-header">
+            <div class="terminal-bar" style="padding:0;background:none;border:none;gap:6px;margin:0;">
+              <div class="dot t-red"></div>
+              <div class="dot t-yellow"></div>
+              <div class="dot t-green"></div>
+            </div>
+            <h3>Signal Glossary</h3>
+          </div>
+          <div class="demo-panel-body">
+            <div style="font-family:var(--font-mono);font-size:0.73rem;color:var(--muted);margin-bottom:12px;">// What each signal means</div>
+            <ul class="flags-list">
+              <li>
+                <span class="flag-icon">🔤</span>
+                <div>
+                  <strong style="color:var(--white);font-size:0.82rem;">Homoglyph</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">Characters swapped to look-alike ones (e.g. '0' → 'o', '1' → 'l')</div>
+                </div>
+              </li>
+              <li>
+                <span class="flag-icon">🌐</span>
+                <div>
+                  <strong style="color:var(--white);font-size:0.82rem;">High-Risk TLD</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">TLDs like .tk, .xyz, .ml commonly used for free phishing domains</div>
+                </div>
+              </li>
+              <li>
+                <span class="flag-icon">🏷️</span>
+                <div>
+                  <strong style="color:var(--white);font-size:0.82rem;">Brand in Subdomain</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">e.g. "paypal.evil.com" — brand name before a non-brand domain</div>
+                </div>
+              </li>
+              <li>
+                <span class="flag-icon">🔢</span>
+                <div>
+                  <strong style="color:var(--white);font-size:0.82rem;">IP Address URL</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">Legitimate sites use domain names, not raw IP addresses</div>
+                </div>
+              </li>
+              <li>
+                <span class="flag-icon">🔓</span>
+                <div>
+                  <strong style="color:var(--white);font-size:0.82rem;">Non-HTTPS</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">http:// sends data unencrypted — never enter credentials here</div>
+                </div>
+              </li>
+              <li>
+                <span class="flag-icon">📏</span>
+                <div>
+                  <strong style="color:var(--white);font-size:0.82rem;">URL Length</strong>
+                  <div style="font-size:0.78rem;color:var(--muted);">Unusually long URLs often conceal the true destination</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW DEMO WORKS -->
+<section class="section" style="background:var(--navy-mid);border-top:1px solid var(--navy-border);">
+  <div class="container">
+    <div class="text-center fade-up" style="margin-bottom:2.5rem;">
+      <div class="section-label">Behind the Demo</div>
+      <h2 class="section-title">What the Scanner Actually Checks</h2>
+    </div>
+    <div class="grid-3 fade-up">
+      <div class="card">
+        <div class="card-icon">📐</div>
+        <h3>Domain Structure</h3>
+        <p>Subdomain depth, hyphen count, numeric patterns in the domain, and character sets that deviate from normal domain conventions.</p>
+      </div>
+      <div class="card fade-up-delay-1">
+        <div class="card-icon">🔍</div>
+        <h3>Keyword Analysis</h3>
+        <p>Path and query strings checked for social-engineering keywords: "secure", "login", "verify", "account", "update", "billing".</p>
+      </div>
+      <div class="card fade-up-delay-2">
+        <div class="card-icon">🏛️</div>
+        <h3>Brand Matching</h3>
+        <p>500+ known brand names matched against subdomain segments and path components to detect impersonation attempts.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🌍</div>
+        <h3>TLD Risk Scoring</h3>
+        <p>Each top-level domain has an associated risk weight based on historical phishing abuse rates from APWG and PhishTank data.</p>
+      </div>
+      <div class="card fade-up-delay-1">
+        <div class="card-icon">🔗</div>
+        <h3>URL Obfuscation</h3>
+        <p>Detects the @ symbol trick, URL shortener patterns, data URI schemes, and excessive redirect parameters.</p>
+      </div>
+      <div class="card fade-up-delay-2">
+        <div class="card-icon">⚖️</div>
+        <h3>Weighted Scoring</h3>
+        <p>Each signal carries a weight based on its statistical correlation with confirmed phishing URLs. Scores compound multiplicatively for high-risk sites.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><h3>🛡️ PhishGuard</h3><p>A college ISE Design Thinking project exploring browser-based real-time phishing detection and user-centric warning systems.</p><div style="display:flex;gap:8px;flex-wrap:wrap;"><span class="tag tag-cyan">Design Thinking</span><span class="tag tag-gold">ISE Project</span><span class="tag tag-green">2024</span></div></div>
+      <div class="footer-col"><h4>Navigation</h4><ul><li><a href="index.html">Home</a></li><li><a href="about.html">About the Problem</a></li><li><a href="survey.html">Survey Analysis</a></li><li><a href="features.html">Features</a></li><li><a href="demo.html">Live Demo</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Project</h4><ul><li><a href="about.html">Problem Statement</a></li><li><a href="survey.html">Survey Results</a></li><li><a href="features.html">Feature Design</a></li></ul></div>
+      <div class="footer-col"><h4>Resources</h4><ul><li><a href="https://apwg.org" target="_blank" rel="noopener">APWG Reports</a></li><li><a href="https://phishtank.com" target="_blank" rel="noopener">PhishTank</a></li><li><a href="contact.html">Get in Touch</a></li></ul></div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 PhishGuard — ISE Design Thinking Project. All rights reserved.</p>
+      <div class="footer-tags"><span class="tag tag-cyan">Academic Use Only</span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
